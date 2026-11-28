@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🛡️ ProxiX
+# ProxiX
 
 **Zero-Trust Biometric & Dynamic Ephemeral QR Attendance Verification System**
 
@@ -18,7 +18,7 @@ A dual-portal (Faculty Web + Student PWA/Mobile) attendance security platform de
 
 <br />
 
-## 🌟 The Proxy Attendance Problem
+## The Proxy Attendance Problem
 
 Traditional paper registers and static QR codes fail because students can easily photograph and forward static codes to absent classmates. 
 
@@ -30,14 +30,14 @@ Traditional paper registers and static QR codes fail because students can easily
 
 ---
 
-## 🏗️ Verification Handshake Protocol
+## Verification Handshake Protocol
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Faculty as 👨‍🏫 Faculty Portal
-    actor Student as 📱 Student Device
-    participant Supabase as ⚡ Supabase Realtime & DB
+    actor Faculty as Faculty Portal
+    actor Student as Student Device
+    participant Supabase as Supabase Realtime & DB
 
     Faculty->>Supabase: Create Attendance Session
     loop Every 5 Seconds
@@ -54,23 +54,23 @@ sequenceDiagram
         Supabase->>Supabase: Validate Token Validity Window (TTL < 5s)
         Supabase->>Supabase: Check Attendance Status (No Duplicates)
         Supabase-->>Faculty: Real-Time WebSocket Push (Student Marked Present)
-        Supabase-->>Student: Attendance Confirmed ✅
+        Supabase-->>Student: Attendance Confirmed
     end
 ```
 
 ---
 
-## 🚀 Key Capabilities
+## Key Capabilities
 
-- **Ephemeral QR Rotation Engine:** Continuous 5-second token cycling renders screenshot/proxy sharing completely non-functional.
+- **Ephemeral QR Rotation Engine:** Continuous 5-second token cycling renders screenshot and proxy sharing completely non-functional.
 - **Hardware Device Fingerprinting:** Prevents one student from logging into multiple accounts on a single phone.
 - **Auditable Manual Overrides:** Faculty can manually adjust records with required mandatory justification logs for compliance.
-- **Defaulter Analytics:** Identifies and highlights students falling below mandatory institutional thresholds (e.g. `< 75%`).
+- **Defaulter Analytics:** Identifies and highlights students falling below mandatory institutional thresholds (such as sub-75% attendance).
 - **Session Sealing:** One-click session finalization locking database tables against subsequent modification.
 
 ---
 
-## 💻 Tech Stack
+## Tech Stack
 
 - **Frontend & Interfaces:** React 18, Vite, Tailwind CSS, Lucide Icons, Canvas QR Generator.
 - **Backend-as-a-Service:** Supabase (PostgreSQL, Row-Level Security, Realtime Channels, Auth).
@@ -78,7 +78,7 @@ sequenceDiagram
 
 ---
 
-## 🚀 Quickstart
+## Quickstart
 
 ### 1. Installation
 
